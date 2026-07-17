@@ -157,7 +157,7 @@ Each RFC must follow this standard structure:
 | [**RFC-0003**](RFC-0003-emulated-time-and-scheduling.md) | Emulated Time and Scheduling | Accepted | Details emulation cycles, CPU-to-device synchronization, and scheduler timing. |
 | [**RFC-0004**](RFC-0004-memory-bus-and-device-ownership.md) | Memory Bus and Device Ownership | Accepted | Maps Game Boy addresses to emulated devices and handles bus routing. |
 | [**RFC-0005**](RFC-0005-cpu-execution-model-and-scheduler-interaction.md) | CPU Execution Model and Scheduler Interaction | Accepted | Defines CPU execution authority, scheduler interaction, memory access, and interrupts. |
-| **RFC-0006** | Cartridge and Persistence Model | Not created | Specifies header parsing, MBC banking rules, and persistent save handling. |
+| [**RFC-0006**](RFC-0006-cartridge-and-mbc-architecture.md) | Cartridge and MBC Architecture | Accepted | Defines cartridge ownership, banking, persistence boundaries, and timing. |
 | **RFC-0007** | PPU and Framebuffer Contract | Not created | Establishes PPU timings, modes, and the interface for completed frames. |
 | **RFC-0008** | Native Frontend Contract | Not created | Dictates host windowing, presentation loops, input collection, and scaling. |
 | **RFC-0009** | Determinism and Serializable State | Not created | Enforces execution determinism and outlines machine-state serialization. |
