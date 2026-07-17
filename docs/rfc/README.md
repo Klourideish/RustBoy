@@ -159,10 +159,11 @@ Each RFC must follow this standard structure:
 | [**RFC-0005**](RFC-0005-cpu-execution-model-and-scheduler-interaction.md) | CPU Execution Model and Scheduler Interaction | Accepted | Defines CPU execution authority, scheduler interaction, memory access, and interrupts. |
 | [**RFC-0006**](RFC-0006-cartridge-and-mbc-architecture.md) | Cartridge and MBC Architecture | Accepted | Defines cartridge ownership, banking, persistence boundaries, and timing. |
 | [**RFC-0007**](RFC-0007-interrupt-controller-architecture.md) | Interrupt Controller Architecture | Accepted | Defines request/enable states, interrupt sources, and CPU coordination. |
-| **RFC-0008** | PPU and Framebuffer Contract | Not created | Establishes PPU timings, modes, and the interface for completed frames. |
-| **RFC-0009** | Native Frontend Contract | Not created | Dictates host windowing, presentation loops, input collection, and scaling. |
-| **RFC-0010** | Determinism and Serializable State | Not created | Enforces execution determinism and outlines machine-state serialization. |
-| **RFC-0011** | Validation and Compatibility Evidence | Not created | Standardizes test-ROM runs, serial capture, golden tests, and compatibility logging. |
+| [**RFC-0008**](RFC-0008-timer-architecture.md) | Timer Architecture | Accepted | Defines timer ownership, registers, progression, CPU/interrupt coordination, and timing. |
+| **RFC-0009** | PPU and Framebuffer Contract | Not created | Establishes PPU timings, modes, and the interface for completed frames. |
+| **RFC-0010** | Native Frontend Contract | Not created | Dictates host windowing, presentation loops, input collection, and scaling. |
+| **RFC-0011** | Determinism and Serializable State | Not created | Enforces execution determinism and outlines machine-state serialization. |
+| **RFC-0012** | Validation and Compatibility Evidence | Not created | Standardizes test-ROM runs, serial capture, golden tests, and compatibility logging. |
 
 ---
 
