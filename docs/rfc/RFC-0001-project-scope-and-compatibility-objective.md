@@ -1,6 +1,6 @@
 * **RFC**: 0001
 * **Title**: Project Scope and Compatibility Objective
-* **Status**: Proposed
+* **Status**: Accepted
 * **Created**: 2026-07-17
 * **Last updated**: 2026-07-17
 
