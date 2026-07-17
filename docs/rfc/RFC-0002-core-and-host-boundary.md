@@ -1,6 +1,6 @@
 * **RFC**: 0002
 * **Title**: Core and Host Boundary
-* **Status**: Proposed
+* **Status**: Accepted
 * **Created**: 2026-07-17
 * **Last updated**: 2026-07-17
 
