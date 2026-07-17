@@ -158,10 +158,11 @@ Each RFC must follow this standard structure:
 | [**RFC-0004**](RFC-0004-memory-bus-and-device-ownership.md) | Memory Bus and Device Ownership | Accepted | Maps Game Boy addresses to emulated devices and handles bus routing. |
 | [**RFC-0005**](RFC-0005-cpu-execution-model-and-scheduler-interaction.md) | CPU Execution Model and Scheduler Interaction | Accepted | Defines CPU execution authority, scheduler interaction, memory access, and interrupts. |
 | [**RFC-0006**](RFC-0006-cartridge-and-mbc-architecture.md) | Cartridge and MBC Architecture | Accepted | Defines cartridge ownership, banking, persistence boundaries, and timing. |
-| **RFC-0007** | PPU and Framebuffer Contract | Not created | Establishes PPU timings, modes, and the interface for completed frames. |
-| **RFC-0008** | Native Frontend Contract | Not created | Dictates host windowing, presentation loops, input collection, and scaling. |
-| **RFC-0009** | Determinism and Serializable State | Not created | Enforces execution determinism and outlines machine-state serialization. |
-| **RFC-0010** | Validation and Compatibility Evidence | Not created | Standardizes test-ROM runs, serial capture, golden tests, and compatibility logging. |
+| [**RFC-0007**](RFC-0007-interrupt-controller-architecture.md) | Interrupt Controller Architecture | Accepted | Defines request/enable states, interrupt sources, and CPU coordination. |
+| **RFC-0008** | PPU and Framebuffer Contract | Not created | Establishes PPU timings, modes, and the interface for completed frames. |
+| **RFC-0009** | Native Frontend Contract | Not created | Dictates host windowing, presentation loops, input collection, and scaling. |
+| **RFC-0010** | Determinism and Serializable State | Not created | Enforces execution determinism and outlines machine-state serialization. |
+| **RFC-0011** | Validation and Compatibility Evidence | Not created | Standardizes test-ROM runs, serial capture, golden tests, and compatibility logging. |
 
 ---
 
