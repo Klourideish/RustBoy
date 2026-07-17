@@ -153,7 +153,7 @@ Each RFC must follow this standard structure:
 | RFC | Title | Status | Relationship or Purpose |
 | :--- | :--- | :--- | :--- |
 | [**RFC-0001**](RFC-0001-project-scope-and-compatibility-objective.md) | Project Scope and Compatibility Objective | Accepted | Establishes target hardware, compatibility objectives, and non-goals. |
-| **RFC-0002** | Core and Host Boundary | Not created | Defines crate boundaries, API contracts, and isolation of host concerns. |
+| [**RFC-0002**](RFC-0002-core-and-host-boundary.md) | Core and Host Boundary | Proposed | Defines crate boundaries, API contracts, and isolation of host concerns. |
 | **RFC-0003** | Emulated Time and Scheduling | Not created | Details emulation cycles, CPU-to-device synchronization, and scheduler timing. |
 | **RFC-0004** | Memory Bus and Device Ownership | Not created | Maps Game Boy addresses to emulated devices and handles bus routing. |
 | **RFC-0005** | CPU Execution Contract | Not created | Defines CPU registers, decode loop, cycle counts, interrupts, and flags. |
