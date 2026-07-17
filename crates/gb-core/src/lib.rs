@@ -9,6 +9,7 @@
 mod address;
 mod bus;
 mod core;
+mod cpu;
 mod model;
 mod router;
 mod transaction;

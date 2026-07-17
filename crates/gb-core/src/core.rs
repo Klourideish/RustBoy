@@ -1,4 +1,5 @@
 use crate::bus::BusResult;
+use crate::cpu::Cpu;
 use crate::model::HardwareModel;
 use crate::router::{BusRouter, RouteOwner};
 use crate::transaction::RoutedTransaction;
@@ -7,6 +8,7 @@ use crate::transaction::RoutedTransaction;
 #[derive(Debug)]
 pub struct GameBoy {
     model: HardwareModel,
+    cpu: Cpu,
     wram: [u8; 8192],
     hram: [u8; 127],
 }
@@ -17,9 +19,23 @@ impl GameBoy {
     pub fn new(model: HardwareModel) -> Self {
         Self {
             model,
+            cpu: Cpu::new(),
             wram: [0; 8192],
             hram: [0; 127],
         }
+    }
+
+    /// Helper accessor for unit tests to inspect the CPU state.
+    #[cfg(test)]
+    #[must_use]
+    pub(crate) const fn cpu(&self) -> &Cpu {
+        &self.cpu
+    }
+
+    /// Helper accessor for unit tests to mutate the CPU state.
+    #[cfg(test)]
+    pub(crate) fn cpu_mut(&mut self) -> &mut Cpu {
+        &mut self.cpu
     }
 
     /// Returns the selected hardware model for this emulator instance.
@@ -30,6 +46,7 @@ impl GameBoy {
 
     /// Resets the emulated instance back to its architecturally defined initial state.
     pub fn reset(&mut self) {
+        self.cpu.reset();
         self.wram.fill(0);
         self.hram.fill(0);
     }
