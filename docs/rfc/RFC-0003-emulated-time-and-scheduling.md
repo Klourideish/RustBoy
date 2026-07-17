@@ -1,6 +1,6 @@
 * **RFC**: 0003
 * **Title**: Emulated Time and Scheduling
-* **Status**: Proposed
+* **Status**: Accepted
 * **Created**: 2026-07-17
 * **Last updated**: 2026-07-17
 
