@@ -6,7 +6,13 @@
 
 #![forbid(unsafe_code)]
 
+use gb_core::{GameBoy, HardwareModel};
+
 fn main() {
     println!("RustBoy Desktop Emulator - Crate boundary established.");
-    println!("Linked core: {}", gb_core::core_identity());
+
+    // Construct a DMG GameBoy instance and inspect its selected model to verify
+    // gb-core dependency connection.
+    let gb = GameBoy::new(HardwareModel::Dmg);
+    println!("Initialized Game Boy core with model: {:?}", gb.model());
 }

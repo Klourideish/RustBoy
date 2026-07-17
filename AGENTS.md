@@ -23,6 +23,12 @@ All repository decisions must follow this strict priority order:
 * **Explicit Overrides**: Any task that intentionally alters an accepted architectural decision must explicitly call out the change.
 * **Proposed RFCs**: Proposed (unaccepted) RFCs may guide investigation but do not carry repository authority.
 
+* **Implement architectural seams early, but defer architectural complexity until it is justified.
+
+If an accepted RFC establishes a stable boundary, ownership model, or public API, implement that boundary as soon as it becomes relevant rather than relying on temporary shortcuts that will require later replacement.
+
+Do not introduce speculative abstractions, placeholder modules, or generic interfaces solely to anticipate possible future requirements. Every abstraction should be justified by accepted architecture or demonstrated implementation need.
+
 ---
 
 ## 2. Project Direction

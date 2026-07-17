@@ -3,23 +3,37 @@
 //! This crate is designed to own all emulated Game Boy hardware logic (CPU, memory bus,
 //! cartridge models, PPU, APU, timers, and scheduler) without depending on the host's
 //! operating system or presentation layer (graphics, audio, windowing, or input devices).
-//!
-//! Currently, this crate only establishes the architectural boundaries and does not contain
-//! any emulation implementation.
 
 #![forbid(unsafe_code)]
 
-/// A minimal identity item to verify the library boundary.
-pub fn core_identity() -> &'static str {
-    "gb-core"
-}
+mod core;
+mod model;
+
+pub use crate::core::GameBoy;
+pub use crate::model::HardwareModel;
 
 #[cfg(test)]
 mod tests {
     use super::*;
 
     #[test]
-    fn test_core_identity() {
-        assert_eq!(core_identity(), "gb-core");
+    fn test_dmg_construction() {
+        let gb = GameBoy::new(HardwareModel::Dmg);
+        assert_eq!(gb.model(), HardwareModel::Dmg);
+    }
+
+    #[test]
+    fn test_reset_preserves_model() {
+        let mut gb = GameBoy::new(HardwareModel::Dmg);
+        assert_eq!(gb.model(), HardwareModel::Dmg);
+        gb.reset();
+        assert_eq!(gb.model(), HardwareModel::Dmg);
+    }
+
+    #[test]
+    fn test_determinism() {
+        let gb1 = GameBoy::new(HardwareModel::Dmg);
+        let gb2 = GameBoy::new(HardwareModel::Dmg);
+        assert_eq!(gb1.model(), gb2.model());
     }
 }

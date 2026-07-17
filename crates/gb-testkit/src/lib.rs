@@ -6,9 +6,13 @@
 
 #![forbid(unsafe_code)]
 
-/// Demonstrates linking to the `gb-core` crate by retrieving its identity.
-pub fn testkit_identity() -> String {
-    format!("gb-testkit (linked to: {})", gb_core::core_identity())
+use gb_core::{GameBoy, HardwareModel};
+
+/// Verifies that testkit can construct and interact with the GameBoy core.
+#[must_use]
+pub fn verify_core_connection() -> bool {
+    let gb = GameBoy::new(HardwareModel::Dmg);
+    gb.model() == HardwareModel::Dmg
 }
 
 #[cfg(test)]
@@ -16,7 +20,7 @@ mod tests {
     use super::*;
 
     #[test]
-    fn test_testkit_identity() {
-        assert_eq!(testkit_identity(), "gb-testkit (linked to: gb-core)");
+    fn test_testkit_core_connection() {
+        assert!(verify_core_connection());
     }
 }
