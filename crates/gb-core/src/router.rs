@@ -216,28 +216,34 @@ mod tests {
         let res = router.resolve(tx);
         assert_eq!(res.transaction().requester(), Requester::Cpu);
         assert_eq!(res.transaction().kind(), TransactionKind::Read);
-        assert_eq!(res.transaction().write_value(), None);
+        assert!(matches!(res.transaction(), RoutedTransaction::Read { .. }));
 
         // CPU Write
         let tx = RoutedTransaction::new_write(Requester::Cpu, Address::new(0xC000), 0x55);
         let res = router.resolve(tx);
         assert_eq!(res.transaction().requester(), Requester::Cpu);
         assert_eq!(res.transaction().kind(), TransactionKind::Write);
-        assert_eq!(res.transaction().write_value(), Some(0x55));
+        assert!(matches!(
+            res.transaction(),
+            RoutedTransaction::Write { value: 0x55, .. }
+        ));
 
         // DMA Read
         let tx = RoutedTransaction::new_read(Requester::Dma, Address::new(0xC000));
         let res = router.resolve(tx);
         assert_eq!(res.transaction().requester(), Requester::Dma);
         assert_eq!(res.transaction().kind(), TransactionKind::Read);
-        assert_eq!(res.transaction().write_value(), None);
+        assert!(matches!(res.transaction(), RoutedTransaction::Read { .. }));
 
         // DMA Write
         let tx = RoutedTransaction::new_write(Requester::Dma, Address::new(0xC000), 0xAA);
         let res = router.resolve(tx);
         assert_eq!(res.transaction().requester(), Requester::Dma);
         assert_eq!(res.transaction().kind(), TransactionKind::Write);
-        assert_eq!(res.transaction().write_value(), Some(0xAA));
+        assert!(matches!(
+            res.transaction(),
+            RoutedTransaction::Write { value: 0xAA, .. }
+        ));
     }
 
     #[test]

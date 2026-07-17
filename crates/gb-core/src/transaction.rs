@@ -80,13 +80,4 @@ impl RoutedTransaction {
             Self::Write { .. } => TransactionKind::Write,
         }
     }
-
-    /// Returns the value of a write transaction, or `None` if it is a read transaction.
-    #[must_use]
-    pub const fn write_value(&self) -> Option<u8> {
-        match *self {
-            Self::Read { .. } => None,
-            Self::Write { value, .. } => Some(value),
-        }
-    }
 }

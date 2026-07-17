@@ -26,12 +26,12 @@ pub fn verify_transaction_construction() -> bool {
     let read_valid = read_tx.requester() == Requester::Cpu
         && read_tx.address() == addr
         && read_tx.kind() == TransactionKind::Read
-        && read_tx.write_value().is_none();
+        && matches!(read_tx, RoutedTransaction::Read { .. });
 
     let write_valid = write_tx.requester() == Requester::Dma
         && write_tx.address() == addr
         && write_tx.kind() == TransactionKind::Write
-        && write_tx.write_value() == Some(0x42);
+        && matches!(write_tx, RoutedTransaction::Write { value: 0x42, .. });
 
     read_valid && write_valid
 }
