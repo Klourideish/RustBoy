@@ -82,4 +82,26 @@ impl GameBoy {
             owner => BusResult::Unimplemented(owner),
         }
     }
+
+    /// Orchestrates fetching the next opcode byte from the current PC.
+    ///
+    /// This requests the read transaction from the CPU, resolves and executes it
+    /// through the memory bus, and completes the fetch by advancing the CPU PC.
+    #[allow(dead_code)] // Will be used in P1-007 for the emulation loop
+    pub(crate) fn fetch_next_opcode(&mut self) -> Result<u8, RouteOwner> {
+        let transaction = self.cpu.make_opcode_fetch();
+        let result = self.execute_transaction(transaction);
+        match result {
+            BusResult::Read(opcode) => {
+                self.cpu.complete_opcode_fetch(opcode);
+                Ok(opcode)
+            }
+            BusResult::Unimplemented(owner) => Err(owner),
+            BusResult::WriteComplete => {
+                // A read transaction should never result in WriteComplete,
+                // but we handle this invariant violation safely:
+                Err(RouteOwner::Unusable)
+            }
+        }
+    }
 }

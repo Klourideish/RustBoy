@@ -283,13 +283,29 @@ impl Cpu {
     pub(crate) fn make_write(&self, address: Address, value: u8) -> RoutedTransaction {
         RoutedTransaction::new_write(Requester::Cpu, address, value)
     }
+
+    // --- Opcode Fetch Operations ---
+
+    /// Creates a read transaction to fetch the opcode byte at the current Program Counter.
+    #[must_use]
+    pub(crate) fn make_opcode_fetch(&self) -> RoutedTransaction {
+        self.make_read(Address::new(self.pc))
+    }
+
+    /// Completes the opcode fetch, returning the fetched byte and advancing the PC (wrapping).
+    pub(crate) fn complete_opcode_fetch(&mut self, opcode: u8) -> u8 {
+        self.pc = self.pc.wrapping_add(1);
+        opcode
+    }
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::bus::BusResult;
     use crate::core::GameBoy;
     use crate::model::HardwareModel;
+    use crate::router::RouteOwner;
     use crate::transaction::TransactionKind;
 
     #[test]
@@ -464,5 +480,83 @@ mod tests {
             write_tx,
             RoutedTransaction::Write { value: 0x42, .. }
         ));
+    }
+
+    #[test]
+    fn test_fetch_request_address() {
+        let mut cpu = Cpu::new();
+        cpu.set_pc(0xC123);
+        let tx = cpu.make_opcode_fetch();
+        assert_eq!(tx.address().value(), 0xC123);
+    }
+
+    #[test]
+    fn test_fetch_request_ownership() {
+        let cpu = Cpu::new();
+        let tx = cpu.make_opcode_fetch();
+        assert_eq!(tx.requester(), Requester::Cpu);
+    }
+
+    #[test]
+    fn test_request_creation_does_not_mutate_pc() {
+        let mut cpu = Cpu::new();
+        cpu.set_pc(0xC000);
+        let _tx = cpu.make_opcode_fetch();
+        assert_eq!(cpu.pc(), 0xC000);
+    }
+
+    #[test]
+    fn test_successful_integrated_fetch() {
+        let mut gb = GameBoy::new(HardwareModel::Dmg);
+
+        let write_tx = RoutedTransaction::new_write(Requester::Cpu, Address::new(0xC000), 0x3E);
+        assert_eq!(gb.execute_transaction(write_tx), BusResult::WriteComplete);
+
+        gb.cpu_mut().set_pc(0xC000);
+
+        let res = gb.fetch_next_opcode();
+        assert_eq!(res, Ok(0x3E));
+
+        assert_eq!(gb.cpu().pc(), 0xC001);
+    }
+
+    #[test]
+    fn test_sequential_fetches() {
+        let mut gb = GameBoy::new(HardwareModel::Dmg);
+
+        let tx1 = RoutedTransaction::new_write(Requester::Cpu, Address::new(0xC000), 0x1A);
+        let tx2 = RoutedTransaction::new_write(Requester::Cpu, Address::new(0xC001), 0x2B);
+        assert_eq!(gb.execute_transaction(tx1), BusResult::WriteComplete);
+        assert_eq!(gb.execute_transaction(tx2), BusResult::WriteComplete);
+
+        gb.cpu_mut().set_pc(0xC000);
+
+        assert_eq!(gb.fetch_next_opcode(), Ok(0x1A));
+        assert_eq!(gb.cpu().pc(), 0xC001);
+
+        assert_eq!(gb.fetch_next_opcode(), Ok(0x2B));
+        assert_eq!(gb.cpu().pc(), 0xC002);
+    }
+
+    #[test]
+    fn test_pc_wrapping() {
+        let mut cpu = Cpu::new();
+
+        cpu.set_pc(0xFFFF);
+        let op = cpu.complete_opcode_fetch(0xE5);
+        assert_eq!(op, 0xE5);
+        assert_eq!(cpu.pc(), 0x0000);
+    }
+
+    #[test]
+    fn test_failure_behaviour() {
+        let mut gb = GameBoy::new(HardwareModel::Dmg);
+
+        gb.cpu_mut().set_pc(0x0000);
+
+        let res = gb.fetch_next_opcode();
+        assert_eq!(res, Err(RouteOwner::CartridgeRom));
+
+        assert_eq!(gb.cpu().pc(), 0x0000);
     }
 }
