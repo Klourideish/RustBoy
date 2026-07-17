@@ -154,8 +154,8 @@ Each RFC must follow this standard structure:
 | :--- | :--- | :--- | :--- |
 | [**RFC-0001**](RFC-0001-project-scope-and-compatibility-objective.md) | Project Scope and Compatibility Objective | Accepted | Establishes target hardware, compatibility objectives, and non-goals. |
 | [**RFC-0002**](RFC-0002-core-and-host-boundary.md) | Core and Host Boundary | Accepted | Defines crate boundaries, API contracts, and isolation of host concerns. |
-| [**RFC-0003**](RFC-0003-emulated-time-and-scheduling.md) | Emulated Time and Scheduling | Proposed | Details emulation cycles, CPU-to-device synchronization, and scheduler timing. |
-| **RFC-0004** | Memory Bus and Device Ownership | Not created | Maps Game Boy addresses to emulated devices and handles bus routing. |
+| [**RFC-0003**](RFC-0003-emulated-time-and-scheduling.md) | Emulated Time and Scheduling | Accepted | Details emulation cycles, CPU-to-device synchronization, and scheduler timing. |
+| [**RFC-0004**](RFC-0004-memory-bus-and-device-ownership.md) | Memory Bus and Device Ownership | Accepted | Maps Game Boy addresses to emulated devices and handles bus routing. |
 | **RFC-0005** | CPU Execution Contract | Not created | Defines CPU registers, decode loop, cycle counts, interrupts, and flags. |
 | **RFC-0006** | Cartridge and Persistence Model | Not created | Specifies header parsing, MBC banking rules, and persistent save handling. |
 | **RFC-0007** | PPU and Framebuffer Contract | Not created | Establishes PPU timings, modes, and the interface for completed frames. |
