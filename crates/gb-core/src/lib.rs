@@ -10,6 +10,7 @@ mod address;
 mod bus;
 mod core;
 mod cpu;
+mod instruction;
 mod model;
 mod router;
 mod transaction;
